@@ -2,6 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://nf4jncps0wq6" path="res://bg.jpg" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cftj718264gqo" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bgo371tp48etk" path="res://blue_glider.tscn" id="3_h2yge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.84705883, 0.003921569, 0.12941177, 1)
 
 [node name="main" type="Control" unique_id=1815234571]
 layout_mode = 3
@@ -22,5 +29,18 @@ texture = ExtResource("1_ig7tw")
 
 [node name="player" parent="." unique_id=721792069 instance=ExtResource("2_0xm2m")]
 position = Vector2(544, 556)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1510512384]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 597.0
+offset_right = 178.0
+offset_bottom = 624.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0xm2m")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
+show_percentage = false
+
+[node name="obstacles" parent="." unique_id=1001478310 instance=ExtResource("3_h2yge")]
+position = Vector2(362, 41)
 
 [editable path="player"]

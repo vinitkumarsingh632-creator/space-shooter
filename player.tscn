@@ -21,8 +21,6 @@ position = Vector2(-3, 7.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [node name="Timer" type="Timer" parent="." unique_id=2076537159]
-wait_time = 0.5
-autostart = true
 
 [node name="bulletSpawn" type="Marker2D" parent="." unique_id=985843559]
 position = Vector2(-3, -47)

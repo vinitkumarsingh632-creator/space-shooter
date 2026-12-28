@@ -15,3 +15,9 @@ region_rect = Rect2(524, 8, 50, 47)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763684272]
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_gbs2t")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2008986114]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1368744241]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_gbs2t")
