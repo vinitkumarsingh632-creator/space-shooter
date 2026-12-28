@@ -19,3 +19,12 @@ region_rect = Rect2(535.59436, 205.96521, 64.63629, 62.154205)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460139215]
 position = Vector2(-3, 7.5)
 shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Timer" type="Timer" parent="." unique_id=2076537159]
+wait_time = 0.5
+autostart = true
+
+[node name="bulletSpawn" type="Marker2D" parent="." unique_id=985843559]
+position = Vector2(-3, -47)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
