@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ci3534r8d2ikj"]
+
+[ext_resource type="Texture2D" uid="uid://nf4jncps0wq6" path="res://bg.jpg" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cftj718264gqo" path="res://player.tscn" id="2_0xm2m"]
+
+[node name="main" type="Control" unique_id=1815234571]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1598218713]
+repeat_size = Vector2(0, 768)
+autoscroll = Vector2(0, 30)
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=2100383490]
+offset_right = 1221.0
+offset_bottom = 768.0
+texture = ExtResource("1_ig7tw")
+
+[node name="player" parent="." unique_id=721792069 instance=ExtResource("2_0xm2m")]
+position = Vector2(544, 556)
