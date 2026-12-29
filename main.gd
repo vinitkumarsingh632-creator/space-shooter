@@ -1,12 +1,38 @@
 extends Control
-
+var obstacles = []
 var dy = null
+@onready var glider = preload("res://blue_glider.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	dy = $player.global_position.y - $obstacles.global_position.y
+	$health.value = 100
+	for i in Helper.obstacles[Helper.wave].config:
+		var glide = glider.instantiate()
+		glide.position.x = i.x
+		glide.health = Helper.obstacles[Helper.wave].peerDamage
+		glide.position.y = i.y
+		add_child(glide)
+		obstacles.append(glide)
+		
+	#dy = $player.global_position.y - $obstacles.global_position.y
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	var dx = $player.global_position.x - $obstacles.global_position.x
-	$obstacles.rotation = -atan(dx/dy)
+	pass
+	for i in obstacles:
+			if !i.dead:
+				var dy = $player.global_position.y - i.global_position.y
+				var dx = $player.global_position.x - i.global_position.x
+				i.rotation = -atan(dx/dy)
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	$health.value -= Helper.health
+	if $health.value <= 0 and !Helper.dead:
+		Helper.dead = true
+		$player/Sprite2D.visible = false
+		$player/animate.visible = true
+		$player/animate.play("default")
+		await $player/animate.animation_finished
+		$player/animate.pause()
+		$player.visible = false

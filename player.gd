@@ -2,8 +2,9 @@ extends StaticBody2D
 var bullets = []
 var time = 0.0
 @onready var bulletScene = preload("res://bullet.tscn")
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
+
 	$Timer.start(0.3)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -27,22 +28,27 @@ func _input(event: InputEvent) -> void:
 		rotation_degrees = clamp(rotation_degrees + relativeX,-60,60)
 
 func _collided (area,instance):
-	bullets.erase(instance)
-	instance.queue_free()
+	
+	if !area.get_parent().is_in_group("rivalBullets"):
+		print(area.get_parent().name)
+		bullets.erase(instance)
+		instance.queue_free()
 func screen_exited(ref):
 	bullets.erase(ref)
 
 	ref.queue_free()
 func _on_timer_timeout() -> void:
-	var bulletInstance = bulletScene.instantiate()
-	var spawn = $bulletSpawn.global_position
-	bulletInstance.x = -transform.y[0] * 10
-	bulletInstance.y = -transform.y[1] * 10
-	bulletInstance.get_node("Area2D").area_entered.connect(_collided.bind(bulletInstance))
-	bulletInstance.get_node("boundary").screen_exited.connect(screen_exited.bind(bulletInstance))
-	bulletInstance.rotation_degrees = rotation_degrees
-	$"../".add_child(bulletInstance)
-	bulletInstance.global_position.x = spawn.x
-	bulletInstance.global_position.y = spawn.y
-	bullets.append(bulletInstance)
+	if !Helper.dead:
+		var bulletInstance = bulletScene.instantiate()
+		var spawn = $bulletSpawn.global_position
+		bulletInstance.add_to_group("bullets")
+		bulletInstance.x = -transform.y[0] * 10
+		bulletInstance.y = -transform.y[1] * 10
+		bulletInstance.get_node("Area2D").area_entered.connect(_collided.bind(bulletInstance))
+		bulletInstance.get_node("boundary").screen_exited.connect(screen_exited.bind(bulletInstance))
+		bulletInstance.rotation_degrees = rotation_degrees
+		$"../".add_child(bulletInstance)
+		bulletInstance.global_position.x = spawn.x
+		bulletInstance.global_position.y = spawn.y
+		bullets.append(bulletInstance)
 	
