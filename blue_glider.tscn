@@ -82,7 +82,7 @@ shape = SubResource("RectangleShape2D_1bvp3")
 [node name="Timer" type="Timer" parent="." unique_id=753720577]
 
 [node name="bulletSpawn" type="Marker2D" parent="." unique_id=792624673]
-position = Vector2(0, 52)
+position = Vector2(0, 58)
 
 [node name="health" type="ProgressBar" parent="." unique_id=2087734657]
 offset_left = -32.0

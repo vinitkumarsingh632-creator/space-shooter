@@ -5,7 +5,6 @@ var time = 0.0
 
 func _ready() -> void:
 
-	$Timer.start(0.3)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -30,15 +29,13 @@ func _input(event: InputEvent) -> void:
 func _collided (area,instance):
 	
 	if !area.get_parent().is_in_group("rivalBullets"):
-		print(area.get_parent().name)
 		bullets.erase(instance)
 		instance.queue_free()
 func screen_exited(ref):
 	bullets.erase(ref)
-
 	ref.queue_free()
 func _on_timer_timeout() -> void:
-	if !Helper.dead:
+	if !Helper.dead and !Helper.win:
 		var bulletInstance = bulletScene.instantiate()
 		var spawn = $bulletSpawn.global_position
 		bulletInstance.add_to_group("bullets")
