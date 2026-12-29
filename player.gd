@@ -5,10 +5,10 @@ var time = 0.0
 
 func _ready() -> void:
 
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
 	Helper.x = global_position.x
 	Helper.y = global_position.y

@@ -10,6 +10,15 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.84705883, 0.003921569, 0.12941177, 1)
 
+[sub_resource type="SystemFont" id="SystemFont_2ayvv"]
+font_names = PackedStringArray("Cambria Math")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1mvj"]
+bg_color = Color(0.020921415, 0.39674085, 0.42572573, 0.5254902)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxycn"]
+bg_color = Color(0.22194274, 0.22194274, 0.22194274, 0.43137255)
+
 [node name="main" type="Control" unique_id=1815234571]
 layout_mode = 3
 anchors_preset = 15
@@ -41,7 +50,31 @@ theme_override_styles/background = SubResource("StyleBoxFlat_0xm2m")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
 show_percentage = false
 
+[node name="Label" type="Label" parent="." unique_id=180385003]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 175.0
+offset_right = 946.0
+offset_bottom = 313.0
+theme_override_fonts/font = SubResource("SystemFont_2ayvv")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_w1mvj")
+text = "Welcome to Level 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=633955349]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 342.0
+offset_right = 602.0
+offset_bottom = 391.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_lxycn")
+text = "CLOSE"
+
 [connection signal="area_entered" from="player/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="animation_finished" from="player/animate" to="." method="_on_animate_animation_finished"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 
 [editable path="player"]

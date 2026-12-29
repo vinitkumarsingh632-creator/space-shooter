@@ -1,26 +1,108 @@
 [gd_scene format=3 uid="uid://dhh78dlspjbq1"]
 
-[ext_resource type="Texture2D" uid="uid://d0vtvce88gdvd" path="res://sprite.png" id="1_wpfym"]
+[ext_resource type="Script" uid="uid://d2qva24couggv" path="res://green_obstacles.gd" id="1_3u3os"]
+[ext_resource type="Texture2D" uid="uid://dhrtt56rbd5pt" path="res://bulletHit (1).png" id="3_ty3t4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hj4dq"]
-size = Vector2(53, 48)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hbl5k"]
+load_path = "res://.godot/imported/sprite.png-20864262c38610f3da4c683b657e17c6.ctex"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cr377"]
-size = Vector2(57, 54)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbs2t"]
+size = Vector2(53.5, 60.25)
 
-[node name="obstacles" type="StaticBody2D" unique_id=1650614346]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(73, 70.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1824806603]
-texture = ExtResource("1_wpfym")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.84705883, 0.003921569, 0.12941177, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k25pf"]
+atlas = ExtResource("3_ty3t4")
+region = Rect2(0, 0, 144, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nscc"]
+atlas = ExtResource("3_ty3t4")
+region = Rect2(144, 0, 144, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jpvc"]
+atlas = ExtResource("3_ty3t4")
+region = Rect2(288, 0, 144, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfc8w"]
+atlas = ExtResource("3_ty3t4")
+region = Rect2(432, 0, 144, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wanjb"]
+atlas = ExtResource("3_ty3t4")
+region = Rect2(576, 0, 144, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e16ia"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k25pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nscc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jpvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfc8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wanjb")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="obstacles" type="StaticBody2D" unique_id=1001478310]
+script = ExtResource("1_3u3os")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1067976156]
+position = Vector2(-7.500002, 12.25)
+scale = Vector2(1.7, 1.5212766)
+texture = SubResource("CompressedTexture2D_hbl5k")
 region_enabled = true
 region_rect = Rect2(205, 68, 56, 53)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1991545272]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_hj4dq")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763684272]
+position = Vector2(-9.75, 7.125)
+shape = SubResource("RectangleShape2D_gbs2t")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=763962482]
+[node name="Area2D" type="Area2D" parent="." unique_id=2008986114]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=917608544]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_cr377")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1368744241]
+position = Vector2(-11.5, 9.75)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Timer" type="Timer" parent="." unique_id=753720577]
+
+[node name="bulletSpawn" type="Marker2D" parent="." unique_id=792624673]
+position = Vector2(0, 58)
+
+[node name="health" type="ProgressBar" parent="." unique_id=2087734657]
+offset_left = -32.0
+offset_top = -29.0
+offset_right = 29.0
+offset_bottom = -21.0
+theme_override_styles/background = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lquwl")
+value = 100.0
+show_percentage = false
+
+[node name="animate" type="AnimatedSprite2D" parent="." unique_id=297066855]
+visible = false
+position = Vector2(0, -21)
+sprite_frames = SubResource("SpriteFrames_e16ia")
+frame = 4
+frame_progress = 1.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="animation_finished" from="animate" to="." method="_on_animate_animation_finished"]

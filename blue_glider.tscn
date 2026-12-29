@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bgo371tp48etk"]
 
 [ext_resource type="Script" uid="uid://bal5vum8u2lqn" path="res://blue_glider.gd" id="1_gbs2t"]
-[ext_resource type="Texture2D" uid="uid://d0vtvce88gdvd" path="res://sprite.png" id="1_rtdis"]
 [ext_resource type="Texture2D" uid="uid://dhrtt56rbd5pt" path="res://bulletHit (1).png" id="3_kvdf5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7u1gn"]
+load_path = "res://.godot/imported/sprite.png-20864262c38610f3da4c683b657e17c6.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbs2t"]
 size = Vector2(53.5, 60.25)
@@ -65,7 +67,7 @@ script = ExtResource("1_gbs2t")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1067976156]
 position = Vector2(-7.500002, 12.25)
 scale = Vector2(1.7, 1.5212766)
-texture = ExtResource("1_rtdis")
+texture = SubResource("CompressedTexture2D_7u1gn")
 region_enabled = true
 region_rect = Rect2(524, 8, 50, 47)
 

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cmc182ekt1lfs"]
+
+[ext_resource type="Script" uid="uid://djvlkfe6bgwr1" path="res://bullet.gd" id="1_7u1gn"]
+[ext_resource type="Texture2D" uid="uid://d0vtvce88gdvd" path="res://sprite.png" id="2_hbl5k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(7, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4vbm"]
+size = Vector2(9, 33)
+
+[node name="bullet" type="StaticBody2D" unique_id=1565555768]
+script = ExtResource("1_7u1gn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1025802847]
+texture = ExtResource("2_hbl5k")
+region_enabled = true
+region_rect = Rect2(818, 396, 14, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1459725238]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1058428304 groups=["bullets", "rivalBullets"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=708115591]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_t4vbm")
+
+[node name="boundary" type="VisibleOnScreenNotifier2D" parent="." unique_id=1257931220]
+rect = Rect2(-4, -17, 10, 33)

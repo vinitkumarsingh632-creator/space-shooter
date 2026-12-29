@@ -6,6 +6,7 @@ var win = false
 var dead = false
 var obstacles = [{
 	"obs":2,
+	"text":"Welcome to Level 1",
 	"damage":2,
 	"peerDamage":5,
 	"speed":0.3,
@@ -26,6 +27,7 @@ var obstacles = [{
 {
 	"obs":4,
 	"damage":2,
+	"text":"Welcome to Level 2",
 	"peerDamage":5,
 	"speed":0.25,
 	"config":[
@@ -57,6 +59,7 @@ var obstacles = [{
 	
 	"obs":4,
 	"damage":2,
+	"text":"Welcome to Level 3",
 	"peerDamage":5,
 	"speed":0.15,
 	"config":[
@@ -83,11 +86,11 @@ var obstacles = [{
 	],
 }]
 var health = obstacles[wave].damage
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
 	pass

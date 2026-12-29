@@ -4,11 +4,13 @@ var obstacles = []
 var destroyed = []
 var dy = null
 @onready var glider = preload("res://blue_glider.tscn")
-# Called when the node enters the scene tree for the first time.
+@onready var green = preload("res://green_obstacles.tscn")
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	$health.value = 100
+	$Label.text = Helper.obstacles[Helper.wave].text
 	for i in Helper.obstacles[Helper.wave].config:
-		var glide = glider.instantiate()
+		var glide = green.instantiate()
 		glide.position.x = i.x
 		$player.get_node("Timer").start(Helper.obstacles[Helper.wave].speed)
 		glide.health = Helper.obstacles[Helper.wave].peerDamage
@@ -17,10 +19,7 @@ func _ready() -> void:
 		glide.get_node("Timer").start(i.time)
 		obstacles.append(glide)
 		
-	#dy = $player.global_position.y - $obstacles.global_position.y
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	pass
 	for i in obstacles:
@@ -42,6 +41,7 @@ func _physics_process(delta: float) -> void:
 func _timeout():
 	get_tree().reload_current_scene()
 	Helper.win = false
+	Helper.dead = true
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	$health.value -= Helper.health
 	if $health.value <= 0 and !Helper.dead:
@@ -52,3 +52,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		await $player/animate.animation_finished
 		$player/animate.pause()
 		$player.visible = false
+
+
+func _on_button_pressed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Helper.dead = false
+	$Label.visible = false
+	$Button.visible = false
+	

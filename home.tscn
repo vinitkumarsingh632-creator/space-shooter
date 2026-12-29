@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://c77r6vytdmf8l"]
+
+[ext_resource type="Texture2D" uid="uid://nf4jncps0wq6" path="res://bg.jpg" id="1_1ey7h"]
+[ext_resource type="Script" uid="uid://c21gw0f173ydf" path="res://home.gd" id="1_o1ld7"]
+[ext_resource type="PackedScene" uid="uid://cftj718264gqo" path="res://player.tscn" id="2_o1ld7"]
+
+[sub_resource type="SystemFont" id="SystemFont_kvdf5"]
+font_names = PackedStringArray("Calibri")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k25pf"]
+bg_color = Color(0.2023929, 0.67368895, 0.7070432, 1)
+
+[node name="home" type="Control" unique_id=585602656]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o1ld7")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1153145769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1ey7h")
+
+[node name="player" parent="." unique_id=721792069 instance=ExtResource("2_o1ld7")]
+position = Vector2(630, 563)
+
+[node name="Label" type="Label" parent="." unique_id=1342010609]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -253.0
+offset_right = 243.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_kvdf5")
+theme_override_font_sizes/font_size = 50
+text = "S p a c e   Shooter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1211964989]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 314.0
+offset_right = 704.0
+offset_bottom = 380.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_k25pf")
+text = "PLAY"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
