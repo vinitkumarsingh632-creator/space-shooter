@@ -15,6 +15,10 @@ run/main_scene="uid://ci3534r8d2ikj"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Helper="*uid://camvldkf15aix"
+
 [display]
 
 window/stretch/mode="canvas_items"

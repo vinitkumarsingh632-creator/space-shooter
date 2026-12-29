@@ -3,8 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://d0vtvce88gdvd" path="res://sprite.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cw3vr7dac6xs8" path="res://player.gd" id="1_onrkg"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(38, 84)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
-size = Vector2(38, 109)
+size = Vector2(76, 101)
 
 [node name="player" type="StaticBody2D" unique_id=721792069]
 script = ExtResource("1_onrkg")
@@ -17,12 +20,19 @@ region_enabled = true
 region_rect = Rect2(535.59436, 205.96521, 64.63629, 62.154205)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460139215]
-position = Vector2(-3, 7.5)
-shape = SubResource("RectangleShape2D_onrkg")
+position = Vector2(-3, 7)
+shape = SubResource("RectangleShape2D_v8qja")
 
 [node name="Timer" type="Timer" parent="." unique_id=2076537159]
 
 [node name="bulletSpawn" type="Marker2D" parent="." unique_id=985843559]
-position = Vector2(-3, -47)
+position = Vector2(-3, -56)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=345638434]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=228707327]
+position = Vector2(-4, 11.5)
+shape = SubResource("RectangleShape2D_onrkg")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_bullet_entered"]

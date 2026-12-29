@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ci3534r8d2ikj"]
 
+[ext_resource type="Script" uid="uid://duy0gluqtgkwi" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://nf4jncps0wq6" path="res://bg.jpg" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cftj718264gqo" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bgo371tp48etk" path="res://blue_glider.tscn" id="3_h2yge"]
@@ -17,6 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_1bvp3")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1598218713]
 repeat_size = Vector2(0, 768)

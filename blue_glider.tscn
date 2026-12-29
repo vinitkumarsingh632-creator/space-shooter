@@ -1,23 +1,37 @@
 [gd_scene format=3 uid="uid://bgo371tp48etk"]
 
+[ext_resource type="Script" uid="uid://bal5vum8u2lqn" path="res://blue_glider.gd" id="1_gbs2t"]
 [ext_resource type="Texture2D" uid="uid://d0vtvce88gdvd" path="res://sprite.png" id="1_rtdis"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbs2t"]
-size = Vector2(46, 41)
+size = Vector2(53.5, 60.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(73, 70.5)
 
 [node name="obstacles" type="StaticBody2D" unique_id=1001478310]
+script = ExtResource("1_gbs2t")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1067976156]
+position = Vector2(-7.500002, 12.25)
+scale = Vector2(1.7, 1.5212766)
 texture = ExtResource("1_rtdis")
 region_enabled = true
 region_rect = Rect2(524, 8, 50, 47)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763684272]
-position = Vector2(0, -1.5)
+position = Vector2(-9.75, 7.125)
 shape = SubResource("RectangleShape2D_gbs2t")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2008986114]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1368744241]
-position = Vector2(0, -1.5)
-shape = SubResource("RectangleShape2D_gbs2t")
+position = Vector2(-11.5, 9.75)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Timer" type="Timer" parent="." unique_id=753720577]
+
+[node name="bulletSpawn" type="Marker2D" parent="." unique_id=792624673]
+position = Vector2(4, 24)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
