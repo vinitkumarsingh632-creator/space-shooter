@@ -88,10 +88,10 @@ var obstacles = [{
 {
 	
 	"obs":1,
-	"damage":2,
+	"damage":1,
 	"text":"Welcome to Boss Level",
-	"peerDamage":1,
-	"speed":0.15,
+	"peerDamage":2,
+	"speed":0.19,
 	"config":[
 		{
 			"x":50,

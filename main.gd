@@ -16,6 +16,7 @@ func _ready() -> void:
 		else:
 			glide = green.instantiate()
 		glide.position.x = i.x
+
 		$player.get_node("Timer").start(Helper.obstacles[Helper.wave].speed)
 		glide.health = Helper.obstacles[Helper.wave].peerDamage
 		glide.position.y = i.y
