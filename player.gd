@@ -15,9 +15,9 @@ func _process(delta: float) -> void:
 	time = delta
 	if Input.is_action_just_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if Input.is_action_pressed("ui_left"):
+	if Input.is_action_pressed("left"):
 		position.x = move_toward(position.x,30,6)
-	if Input.is_action_pressed("ui_right"):
+	if Input.is_action_pressed("right"):
 		position.x = move_toward(position.x,1152-30,6)
 	
 
