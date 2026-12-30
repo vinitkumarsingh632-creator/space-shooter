@@ -1,5 +1,5 @@
 extends Control
-
+var retry = false
 var obstacles = []
 var destroyed = []
 var dy = null
@@ -10,7 +10,11 @@ func _ready() -> void:
 	$health.value = 100
 	$Label.text = Helper.obstacles[Helper.wave].text
 	for i in Helper.obstacles[Helper.wave].config:
-		var glide = green.instantiate()
+		var glide = null
+		if Helper.wave != 3:
+			glide = glider.instantiate()
+		else:
+			glide = green.instantiate()
 		glide.position.x = i.x
 		$player.get_node("Timer").start(Helper.obstacles[Helper.wave].speed)
 		glide.health = Helper.obstacles[Helper.wave].peerDamage
@@ -39,9 +43,13 @@ func _physics_process(delta: float) -> void:
 				
 
 func _timeout():
-	get_tree().reload_current_scene()
-	Helper.win = false
-	Helper.dead = true
+	if Helper.wave < 4:
+		get_tree().reload_current_scene()
+		Helper.win = false
+		Helper.dead = true
+	else:
+		$Label.text ="You have completed all levels."
+		$Label.visible = true
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	$health.value -= Helper.health
 	if $health.value <= 0 and !Helper.dead:
@@ -52,11 +60,21 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		await $player/animate.animation_finished
 		$player/animate.pause()
 		$player.visible = false
+		$Label.text = "You can retry"
+		$Button.text = "RETRY"
+		$Button.visible = true
+		$Label.visible = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		retry = true
+		
 
 
 func _on_button_pressed() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	Helper.dead = false
-	$Label.visible = false
-	$Button.visible = false
+	if !retry:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		Helper.dead = false
+		$Label.visible = false
+		$Button.visible = false
+	else:
+		get_tree().reload_current_scene()
 	

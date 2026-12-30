@@ -64,7 +64,7 @@ var obstacles = [{
 	"speed":0.15,
 	"config":[
 		{
-			"x":200,
+			"x":100,
 			"y":60,
 			"time":0.8
 		},
@@ -84,6 +84,21 @@ var obstacles = [{
 			"time":1
 		}
 	],
+},
+{
+	
+	"obs":1,
+	"damage":2,
+	"text":"Welcome to Boss Level",
+	"peerDamage":1,
+	"speed":0.15,
+	"config":[
+		{
+			"x":50,
+			"y":60,
+			"time":0.1
+		}]
+		
 }]
 var health = obstacles[wave].damage
 
